@@ -1,1 +1,422 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sahaay AI</title><link rel="stylesheet" href="style.css"><main><header><h1>Sahaay AI</h1><p>Your Voice, Your Independence</p><label>Voice language <select id="lang"><option value="en-IN">English</option><option value="kn-IN">ಕನ್ನಡ</option><option value="hi-IN">हिन्दी</option></select></label></header><section><h2>How can I help you today?</h2><button id="mic" aria-pressed="false" aria-label="Start or stop microphone">🎙</button><p id="status" role="status">Tap to speak, tap again to stop</p><label for="input">Your command</label><textarea id="input" placeholder="Speak or type here"></textarea><button id="ask">Ask assistant</button><h3>Assistant response</h3><p id="reply" aria-live="polite">Ready to help.</p><button id="repeat">Read response</button><button id="stop">Stop speaking</button><div id="action"></div></section><section><h2>Contacts</h2><form id="contact"><label>Name <input id="name" required></label><label>Phone with country code <input id="phone" type="tel" required></label><button>Save contact</button></form><div id="contacts"></div></section><section><h2>Reminders</h2><button id="notify">Enable notifications</button><div id="reminders"></div></section><section><h2>Try speaking naturally</h2><p>Make the letters bigger • Call mother • WhatsApp mother saying I reached home • Open YouTube • Remind me to study tomorrow at 8 PM • Calendar meeting at 2026-12-01 10:00</p><p>Private message history is not accessible. Paste text and ask to read it.</p></section></main><script src="app.js"></script></html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahaay AI | Your Voice, Your Independence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="app-header">
+
+            <div class="brand">
+
+                <div class="brand-icon" aria-hidden="true">✦</div>
+
+                <div>
+                    <h1>Sahaay AI</h1>
+                    <p>Your Voice, Your Independence</p>
+                </div>
+
+            </div>
+
+            <div class="language-control">
+
+                <label for="lang">🌐 Voice Language</label>
+
+                <select id="lang">
+                    <option value="en-IN">English</option>
+                    <option value="kn-IN">ಕನ್ನಡ</option>
+                    <option value="hi-IN">हिन्दी</option>
+                </select>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <span class="welcome-tag">
+                ✨ Technology for Everyone
+            </span>
+
+            <h2>Hello! How can I help you today?</h2>
+
+            <p>
+                Just speak naturally.
+                I'm here to make your everyday tasks easier.
+            </p>
+
+        </section>
+
+
+        <!-- VOICE ASSISTANT -->
+
+        <section class="card assistant-card">
+
+            <h2>Your Personal Voice Assistant</h2>
+
+            <p class="section-description">
+                Speak naturally or type your request below.
+            </p>
+
+            <div class="microphone-container">
+
+                <button id="micBtn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Start or stop microphone">
+
+                    <svg width="54" height="54"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <rect x="9" y="2" width="6"
+                              height="13" rx="3"/>
+
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+
+                        <path d="M12 19v3M8 22h8"/>
+
+                    </svg>
+
+                </button>
+
+                <h3>Tap and Speak</h3>
+
+                <p id="status" role="status">
+                    Tap to speak, tap again to stop
+                </p>
+
+            </div>
+
+
+            <!-- COMMAND INPUT -->
+
+            <div class="command-container">
+
+                <label for="input">Your Command</label>
+
+                <textarea id="input"
+                          rows="4"
+                          placeholder="Speak or type your request here..."></textarea>
+
+                <button id="ask"
+                        type="button"
+                        class="primary-btn">
+                    ✨ Ask Assistant
+                </button>
+
+            </div>
+
+
+            <!-- ASSISTANT RESPONSE -->
+
+            <div class="response-container">
+
+                <div class="response-heading">
+
+                    <span class="assistant-icon"
+                          aria-hidden="true">✦</span>
+
+                    <h3>Assistant Response</h3>
+
+                </div>
+
+                <p id="reply" aria-live="polite">
+                    Ready to help.
+                </p>
+
+                <div class="response-buttons">
+
+                    <button id="repeat"
+                            type="button"
+                            class="secondary-btn">
+                        🔊 Read Response
+                    </button>
+
+                    <button id="stop"
+                            type="button"
+                            class="secondary-btn">
+                        ⏹ Stop Speaking
+                    </button>
+
+                </div>
+
+                <div id="action"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXAMPLE COMMANDS -->
+
+        <section class="card quick-section">
+
+            <h2>What can I help you with?</h2>
+
+            <p class="section-description">
+                Try saying one of these commands.
+            </p>
+
+            <div class="quick-grid">
+
+                <article class="quick-card blue">
+
+                    <span class="quick-icon">📞</span>
+
+                    <h3>Make a Call</h3>
+
+                    <p>Say: Call mother</p>
+
+                </article>
+
+
+                <article class="quick-card green">
+
+                    <span class="quick-icon">💬</span>
+
+                    <h3>Send Messages</h3>
+
+                    <p>
+                        Say: WhatsApp mother saying
+                        I reached home
+                    </p>
+
+                </article>
+
+
+                <article class="quick-card purple">
+
+                    <span class="quick-icon">🔔</span>
+
+                    <h3>Smart Reminders</h3>
+
+                    <p>
+                        Say: Remind me to study
+                        tomorrow at 8 PM
+                    </p>
+
+                </article>
+
+
+                <article class="quick-card orange">
+
+                    <span class="quick-icon">📅</span>
+
+                    <h3>Calendar</h3>
+
+                    <p>
+                        Say: Calendar meeting at
+                        2026-12-01 10:00
+                    </p>
+
+                </article>
+
+
+                <article class="quick-card blue">
+
+                    <span class="quick-icon">📱</span>
+
+                    <h3>Open Applications</h3>
+
+                    <p>Say: Open YouTube</p>
+
+                </article>
+
+
+                <article class="quick-card green">
+
+                    <span class="quick-icon">🔊</span>
+
+                    <h3>Read Aloud</h3>
+
+                    <p>Say: Read Welcome to Sahaay AI</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTS AND REMINDERS -->
+
+        <div class="dashboard-grid">
+
+            <!-- CONTACTS -->
+
+            <section class="card contacts-card">
+
+                <h2>👥 Family Contacts</h2>
+
+                <p class="section-description">
+                    Stay connected with your loved ones.
+                </p>
+
+                <form id="contact">
+
+                    <label for="name">Contact Name</label>
+
+                    <input id="name"
+                           type="text"
+                           placeholder="Enter contact name"
+                           required>
+
+                    <label for="phone">
+                        Phone Number with Country Code
+                    </label>
+
+                    <input id="phone"
+                           type="tel"
+                           placeholder="+91XXXXXXXXXX"
+                           required>
+
+                    <button type="submit"
+                            class="primary-btn">
+                        ＋ Save Contact
+                    </button>
+
+                </form>
+
+                <div id="contacts"></div>
+
+            </section>
+
+
+            <!-- REMINDERS -->
+
+            <section class="card reminders-card">
+
+                <h2>🔔 Smart Reminders</h2>
+
+                <p class="section-description">
+                    Remember the things that matter.
+                </p>
+
+                <button id="notify"
+                        type="button"
+                        class="primary-btn">
+                    Enable Notifications
+                </button>
+
+                <div id="reminders"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ACCESSIBILITY -->
+
+        <section class="card accessibility-section">
+
+            <h2>♿ Accessibility Assistance</h2>
+
+            <p class="section-description">
+                Customize your experience using voice commands.
+            </p>
+
+            <div class="quick-grid">
+
+                <article class="quick-card blue">
+
+                    <span class="quick-icon">A+</span>
+
+                    <h3>Larger Text</h3>
+
+                    <p>Say: Make the letters bigger</p>
+
+                </article>
+
+
+                <article class="quick-card purple">
+
+                    <span class="quick-icon">A−</span>
+
+                    <h3>Smaller Text</h3>
+
+                    <p>Say: Make the letters smaller</p>
+
+                </article>
+
+
+                <article class="quick-card orange">
+
+                    <span class="quick-icon">◐</span>
+
+                    <h3>High Contrast</h3>
+
+                    <p>Say: High contrast</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRIVACY -->
+
+        <section class="card privacy-section">
+
+            <h2>🔒 Your Privacy Matters</h2>
+
+            <p>
+                Private message history is not accessible.
+                Paste a message into the assistant
+                and ask it to read the text aloud.
+            </p>
+
+            <p>
+                External calls and messages may require
+                confirmation in the respective applications.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+
+            <h3>✦ Sahaay AI</h3>
+
+            <p>Your Voice, Your Independence</p>
+
+            <p>
+                Designed for accessibility,
+                independence and digital inclusion.
+            </p>
+
+            <small>
+                © 2026 Sahaay AI | Hackathon Prototype
+            </small>
+
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
