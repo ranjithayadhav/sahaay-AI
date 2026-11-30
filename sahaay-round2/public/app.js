@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), input = $('input'), mic = $('mic');
+const $ = id => document.getElementById(id), input = $('input'), mic = $('micBtn');
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let contacts = load('contacts', {}), reminders = load('reminders', []), size = load('size', 18), history = [], pending = null, busy = false;
 function font() { document.documentElement.style.fontSize = size + 'px'; save('size', size) } font(); document.body.classList.toggle('contrast', load('contrast', false));
